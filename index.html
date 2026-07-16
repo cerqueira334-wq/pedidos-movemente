@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Movemente - Cadastro de Pedidos</title>
+
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Movemente">
+<meta name="theme-color" content="#10426e">
+<link rel="icon" href="assets/icons/icon-192.png">
+
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<header class="app-header">
+  <img src="assets/logo-movemente.png" alt="Movemente" class="app-logo">
+  <div class="order-badge">
+    <span class="order-badge-label">Pedido nº</span>
+    <span id="orderNumberPreview">1</span>
+  </div>
+</header>
+
+<main class="app-main">
+  <form id="orderForm" novalidate>
+
+    <section class="card">
+      <h2>Vendedor</h2>
+      <div class="field">
+        <label for="sellerName">Nome do vendedor *</label>
+        <input type="text" id="sellerName" name="sellerName" required autocomplete="off">
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Cliente</h2>
+      <div class="field">
+        <label for="customerName">Nome ou razão social *</label>
+        <input type="text" id="customerName" name="customerName" required autocomplete="off">
+      </div>
+      <div class="field-grid">
+        <div class="field">
+          <label for="customerDoc">CPF / CNPJ *</label>
+          <input type="text" id="customerDoc" name="customerDoc" inputmode="numeric" required autocomplete="off">
+          <span class="field-error" id="customerDocError"></span>
+        </div>
+        <div class="field">
+          <label for="customerPhone">Telefone *</label>
+          <input type="text" id="customerPhone" name="customerPhone" inputmode="numeric" required autocomplete="off">
+        </div>
+      </div>
+      <div class="field">
+        <label for="customerEmail">E-mail *</label>
+        <input type="email" id="customerEmail" name="customerEmail" required autocomplete="off">
+        <span class="field-error" id="customerEmailError"></span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Endereço</h2>
+      <div class="field-grid">
+        <div class="field">
+          <label for="addressCep">CEP *</label>
+          <input type="text" id="addressCep" name="addressCep" inputmode="numeric" required autocomplete="off">
+          <span class="field-hint" id="cepStatus"></span>
+        </div>
+        <div class="field">
+          <label for="addressState">Estado *</label>
+          <input type="text" id="addressState" name="addressState" required maxlength="2" autocomplete="off">
+        </div>
+      </div>
+      <div class="field">
+        <label for="addressStreet">Rua *</label>
+        <input type="text" id="addressStreet" name="addressStreet" required autocomplete="off">
+      </div>
+      <div class="field-grid">
+        <div class="field">
+          <label for="addressNumber">Número *</label>
+          <input type="text" id="addressNumber" name="addressNumber" required autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="addressComplement">Complemento *</label>
+          <input type="text" id="addressComplement" name="addressComplement" required autocomplete="off">
+        </div>
+      </div>
+      <div class="field-grid">
+        <div class="field">
+          <label for="addressNeighborhood">Bairro *</label>
+          <input type="text" id="addressNeighborhood" name="addressNeighborhood" required autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="addressCity">Cidade *</label>
+          <input type="text" id="addressCity" name="addressCity" required autocomplete="off">
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Produto</h2>
+      <div class="field">
+        <label for="productSelect">Produto *</label>
+        <select id="productSelect" name="productSelect" required>
+          <option value="" disabled selected>Selecione um produto</option>
+        </select>
+      </div>
+      <div class="field-grid">
+        <div class="field">
+          <label for="quantity">Quantidade *</label>
+          <input type="number" id="quantity" name="quantity" min="1" step="1" value="1" required>
+        </div>
+        <div class="field">
+          <label for="unitPrice">Valor Unitário (R$) *</label>
+          <input type="number" id="unitPrice" name="unitPrice" min="0" step="0.01" required>
+        </div>
+      </div>
+      <div class="field">
+        <label for="discountPercent">Desconto (%) *</label>
+        <input type="number" id="discountPercent" name="discountPercent" min="0" max="100" step="0.01" value="0" required>
+      </div>
+
+      <div class="summary">
+        <div class="summary-row"><span>Subtotal</span><strong id="summarySubtotal">R$ 0,00</strong></div>
+        <div class="summary-row"><span>Desconto</span><strong id="summaryDiscount">- R$ 0,00</strong></div>
+        <div class="summary-row summary-total"><span>Total</span><strong id="summaryTotal">R$ 0,00</strong></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Pagamento</h2>
+      <div class="field">
+        <label for="paymentMethod">Forma de pagamento *</label>
+        <select id="paymentMethod" name="paymentMethod" required>
+          <option value="" disabled selected>Selecione</option>
+          <option value="pix">Pix</option>
+          <option value="boleto">Boleto</option>
+          <option value="debito">Cartão de Débito</option>
+          <option value="credito">Cartão de Crédito</option>
+        </select>
+      </div>
+      <div class="field" id="installmentsField" hidden>
+        <label for="installments">Parcelas *</label>
+        <select id="installments" name="installments">
+          <option value="1">1x sem juros</option>
+          <option value="2">2x sem juros</option>
+          <option value="3">3x sem juros</option>
+          <option value="4">4x sem juros</option>
+        </select>
+        <span class="field-hint" id="installmentsPreview"></span>
+      </div>
+    </section>
+
+    <div class="form-error" id="formError" role="alert"></div>
+  </form>
+</main>
+
+<footer class="app-footer">
+  <button type="submit" form="orderForm" id="submitBtn" class="btn-primary">Finalizar Pedido</button>
+  <p class="footer-hint">
+    No iPhone, o PDF abre em nova aba — toque em Compartilhar → Salvar em Arquivos.
+    Os pedidos ficam salvos apenas neste navegador/dispositivo —
+    <button type="button" id="backupBtn" class="link-btn">exportar backup</button>.
+  </p>
+</footer>
+
+<script src="vendor/jspdf.umd.min.js"></script>
+<script src="vendor/jspdf.plugin.autotable.min.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
